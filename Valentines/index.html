@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adi, Will You Be My Valentine? ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: url('./maby.jpg') no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        color: white;
+        overflow: auto;
+    }
+
+    h1 {
+        margin-top: 100px;
+        font-size: 3em;
+    }
+
+    p {
+        font-size: 1.3em;
+        margin-bottom: 40px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 200px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: absolute;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        left: 40%;
+    }
+
+    #yesBtn:hover {
+        background-color: #ff1e4d;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff4d6d;
+        left: 55%;
+    }
+
+    .hidden-message {
+        display: none;
+        margin-top: 30px;
+        font-size: 1.5em;
+        animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        bottom: -50px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-800px);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Adi ❤️</h1>
+<p>From the moment you came into my life, everything became brighter.<br>
+You make me smile in ways I never knew were possible.</p>
+
+<h2>Will you be my Valentine? if yes, read the message below!</h2>
+
+<div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+    <button id="noBtn" onclick="moveNo()">No 🙈</button>
+</div>
+
+<div class="hidden-message" id="loveMessage">
+    <p>I don’t even know where to start, because no words feel enough to explain how much you mean to me.
+    You are my safe place, my comfort, and the person who makes everything feel a little lighter just by being there.</p>
+
+    <p>Thankyou for taking care of me, even when I don’t always know how to take care of myself. 
+    Thankyou for being there for me in moments when I felt weak, tired, or stress. 
+    Thankyou for always understanding me, even when I can’t fully explain what I’m feeling. 
+    Your patience and kindness mean more to me than you’ll ever know.</p>
+
+    <p>know I’m not perfect, and I’ve made mistakes along the way. Forgive me for what i have ever done. 
+    Please know that ill always be here for you, and also forgive me for having not enough money to buy that things you deserve, i promise you that when the time comes i will satisfy your needs.</p>
+
+    <p>You are special to me in ways I can’t put into words. 
+    You make me feel seen, valued, and loved in a way that feels real and pure. 
+    I treasure every moment, every memory, and every little things about you specialy your childish side.</p>
+
+    <p>Iloveyou more than you know.</p>
+    <p>Always. 💕</p>
+    <p>I love you so much. – Adi ❤️</p>
+</div>
+
+<script>
+function sayYes() {
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+function moveNo() {
+    var noBtn = document.getElementById("noBtn");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Floating hearts generator
+setInterval(function() {
+    var heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
